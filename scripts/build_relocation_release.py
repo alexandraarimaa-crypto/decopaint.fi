@@ -62,7 +62,7 @@ def project(name, text):
             raise ValueError("Contact address anchor changed")
         text = replace_once(text, 'href="https://maps.app.goo.gl/wo27UgDj9JZRmNYq7" target="_blank"', 'href="{{ showroom.directions_url }}" target="_blank" rel="noopener noreferrer"')
         text = text.replace('{% translate "Reittiohjeet" %}', '{{ showroom.map_label }}').replace('>Reittiohjeet</a>', '>{{ showroom.map_label }}</a>')
-        hours = '<h3 class="fs-5 mb-4">{{ showroom.hours_title }}</h3>{% if not showroom.moved %}<p><strong>{{ showroom.closed }}</strong></p>{% endif %}<p>{{ showroom.weekdays }}: 9:00–17:00<br>{{ showroom.weekend }}: {{ showroom.appointment }}</p><p>{{ showroom.online }}</p>'
+        hours = showroom_hours()
         text = replace_once(text, '{{ open_time|safe }}', hours)
         map_pattern = r'(?:{% if mapbox_public_token %}\s*)?<section class="pt-9 pt-md-16 pt-lg-18">.*?</section>(?:\s*{% endif %})?'
         text, count = re.subn(map_pattern, '', text, flags=re.S)
@@ -81,6 +81,14 @@ def project(name, text):
     else:
         raise ValueError("Unrecognized relocation target: " + name)
     return text
+
+
+def showroom_hours():
+    """Share the rendered hours block with the scoped follow-up release."""
+    contact = (ROOT / "shop/templates/shop/else/contact.html").read_text()
+    start = contact.index('<h3 class="fs-5 mb-4">{{ showroom.hours_title }}</h3>')
+    end = contact.index('<p>{{ showroom.online }}</p>', start)
+    return contact[start:end] + '<p>{{ showroom.online }}</p>'
 
 
 def build(output):

@@ -699,3 +699,10 @@ Mobile relocation followup: the contact anchor must appear before the lazy photo
 ## 2026-11-26 — mobile offers navigation
 
 At 320, 390 and 768 px, open the hamburger menu: Etusivu (01), Tuotteet (02), Tarjoukset (03), then the existing items numbered 04–09. Activate Tarjoukset by tap and keyboard Enter; it must open the existing /catalog/tarjoukset/ category with its current products. Verify scrolling reaches Yhteystiedot, close/reopen and the Tuotteet submenu/back action still work. On the offers page, existing active-link highlighting applies. At desktop width, navigation and dropdown remain unchanged. Compile/render the Django template and run the existing mobile UI validator and required CI.
+## Showroom appointment-only follow-up (8 December 2026)
+
+Run `python manage.py test shop.tests_showroom --settings=config.test_settings`.
+Verify FI/SV/EN banner, contact and pickup wording on closed staging and confirm
+regular hours stay hidden across New Year until a public opening date is set.
+Smoke-test mobile and desktop click-to-call, directions to Voivalantie 30 D,
+and the normal online purchase flow without creating a real order or payment.
