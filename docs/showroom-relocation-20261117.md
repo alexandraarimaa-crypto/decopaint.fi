@@ -1,5 +1,10 @@
 # Showroom relocation — 17 November 2026
 
+**8 December follow-up:** Voivalantie 30 remains the showroom address. The
+renovation is still underway, so no regular hours are currently advertised and
+visits and pickup times should be arranged before traveling. No opening date is
+assumed. This follow-up supersedes the earlier opening-hours plan below.
+
 Owner-approved facts: the Asessorinkatu 12 showroom is closed during the move;
 the webshop continues operating. From 1 December 2026 visitors are welcomed at
 Voivalantie 30, 20780 Kaarina, Mon–Fri 09:00–17:00 and Sat/Sun by appointment.

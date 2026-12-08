@@ -80,7 +80,16 @@ Ota yhteyttä
             </svg>
           </div>
           <div>
-            <h3 class="fs-5 mb-4">{{ showroom.hours_title }}</h3>{% if not showroom.moved %}<p><strong>{{ showroom.closed }}</strong></p>{% endif %}<p>{{ showroom.weekdays }}: 9:00–17:00<br>{{ showroom.weekend }}: {{ showroom.appointment }}</p><p>{{ showroom.online }}</p>
+            <h3 class="fs-5 mb-4">{{ showroom.hours_title }}</h3>
+            {% if showroom.appointment_only %}
+              <p><strong>{{ showroom.title }}</strong></p>
+              <p>{{ showroom.visit_info }}</p>
+              <p><a href="{{ showroom.phone_url }}" class="fw-semibold">{{ showroom.call_to_arrange }}</a></p>
+            {% else %}
+              {% if not showroom.moved %}<p><strong>{{ showroom.closed }}</strong></p>{% endif %}
+              <p>{{ showroom.weekdays }}: 9:00–17:00<br>{{ showroom.weekend }}: {{ showroom.appointment }}</p>
+            {% endif %}
+            <p>{{ showroom.online }}</p>
           </div>
         </div>
 

@@ -562,3 +562,9 @@ The relocation contact-order followup restores one contact template from its own
 ## 2026-11-26 — mobile offers link
 
 Restore only the verified modal.html backup if its current hash still matches this release, restart the existing Passenger application, and check the mobile menu opens and closes. Preserve all product/category data, settings, static assets and later unrelated releases.
+## Showroom appointment-only follow-up (8 December 2026)
+
+Preserve the two-file install backup outside the web root and use the guarded
+installer's `--restore` mode, followed by the normal application restart, only
+if owner-approved rollback is necessary. The previous build advertised regular
+hours; do not make those hours public again without confirming the actual schedule.

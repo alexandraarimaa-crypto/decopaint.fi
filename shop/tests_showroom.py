@@ -9,7 +9,8 @@ from django.template import Context, Engine
 from django.test import SimpleTestCase
 from django.utils import translation
 
-from scripts.build_relocation_release import BASELINE, ROOT, build
+from scripts.build_relocation_release import BASELINE, ROOT, build, showroom_hours
+from scripts.build_showroom_appointment_release import build as build_appointment
 from shop.showroom import showroom_information
 
 
@@ -22,20 +23,48 @@ class ShowroomTests(SimpleTestCase):
             self.assertIn('scroll-margin-top:140px', contact)
             self.assertEqual(contact.count('id="showroom"'), 1)
 
-    def test_opening_day_switch_and_permanent_address(self):
+    def test_move_day_switches_address_not_public_opening(self):
         before = showroom_information("fi", date(2026, 11, 30))
         after = showroom_information("fi", date(2026, 12, 1))
         self.assertFalse(before["moved"])
         self.assertIn("suljettu", before["text"])
         self.assertIn("1.12.2026", before["address_label"])
         self.assertTrue(after["moved"])
-        self.assertIn("avoinna", after["title"])
-        self.assertNotIn("suljettu", after["pickup_notice"])
+        self.assertTrue(after["appointment_only"])
+        self.assertIn("vain sopimuksesta", after["title"])
+        self.assertIn("etukäteen", after["pickup_notice"])
         self.assertEqual(after["new_street"], "Voivalantie 30")
         later = showroom_information("fi", date(2027, 1, 1))
-        self.assertFalse(later["show_banner"])
+        self.assertTrue(later["show_banner"])
         self.assertTrue(later["moved"])
         self.assertEqual(later["new_street"], after["new_street"])
+
+    def test_regular_hours_wait_for_owner_confirmed_date(self):
+        with patch("shop.showroom.PUBLIC_OPEN_DATE", date(2027, 1, 15)):
+            self.assertTrue(showroom_information("fi", date(2027, 1, 14))["appointment_only"])
+            opened = showroom_information("fi", date(2027, 1, 15))
+            self.assertFalse(opened["appointment_only"])
+            self.assertFalse(opened["show_banner"])
+            self.assertEqual(opened["new_street"], "Voivalantie 30")
+
+    def test_appointment_hours_render_without_regular_hours_in_all_languages(self):
+        template = Engine().from_string(showroom_hours())
+        for language in ("fi", "sv", "en"):
+            showroom = showroom_information(language, date(2026, 12, 8))
+            rendered = template.render(Context({"showroom": showroom}))
+            self.assertIn(showroom["call_to_arrange"], rendered)
+            self.assertIn('href="tel:+358400414838"', rendered)
+            self.assertIn(showroom["online"], rendered)
+            self.assertNotIn("9:00", rendered)
+            self.assertNotIn("17:00", showroom["pickup_notice"])
+
+    def test_appointment_release_contains_only_contact_and_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = build_appointment(directory)
+            self.assertEqual(set(manifest["release_files"]), {
+                "shop/showroom.py", "shop/templates/shop/else/contact.html",
+            })
+            self.assertTrue(all(manifest["expected_production_sha256"].values()))
 
     def test_calendar_uses_helsinki_instead_of_visitor_clock(self):
         midnight = datetime(2026, 12, 1, 0, 0, tzinfo=ZoneInfo("Europe/Helsinki"))
