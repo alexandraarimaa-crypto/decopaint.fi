@@ -1,6 +1,6 @@
 # Showroom relocation — 17 November 2026
 
-**8 December follow-up:** Voivalantie 30 remains the showroom address. The
+**8 December follow-up:** the showroom address is Voivalantie 30 D, 20780 Kaarina. The
 renovation is still underway, so no regular hours are currently advertised and
 visits and pickup times should be arranged before traveling. No opening date is
 assumed. This follow-up supersedes the earlier opening-hours plan below.

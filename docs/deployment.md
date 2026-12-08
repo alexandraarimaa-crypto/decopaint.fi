@@ -525,4 +525,4 @@ Run the showroom tests and the guarded installer in dry-run mode on the exact
 prior relocation runtime. Do not bypass source hash mismatches. Stage privately;
 production installation requires separate owner approval. No DB, payment,
 delivery, or static publishing step is necessary. Smoke-test the banner, contact
-page and pickup copy; the new address and map route must remain unchanged.
+page and pickup copy; the address and map route must include entrance D.

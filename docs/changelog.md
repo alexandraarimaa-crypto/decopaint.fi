@@ -922,7 +922,7 @@ At the owner's request, product pages and checkout show only `Toimitusaika noin 
 Add a direct Tarjoukset link after Tuotteet, using the existing category route and menu styling. Renumber the remaining items 04–09. Only modal.html changes at runtime; desktop navigation, search, category data, prices and checkout remain unchanged. Issue #26.
 ## 2026-12-08 — showroom visits by appointment during renovation
 
-- Keep Voivalantie 30 as the current address. Replace regular hours with an
+- Publish the full current address, Voivalantie 30 D, 20780 Kaarina. Replace regular hours with an
   appointment-only notice and click-to-call link in Finnish, Swedish and English.
 - Keep the site-wide notice until a public opening date is confirmed. The pickup
   note asks customers to arrange a time; checkout behavior is unchanged.

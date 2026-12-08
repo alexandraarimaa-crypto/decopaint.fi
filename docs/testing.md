@@ -704,5 +704,5 @@ At 320, 390 and 768 px, open the hamburger menu: Etusivu (01), Tuotteet (02), Ta
 Run `python manage.py test shop.tests_showroom --settings=config.test_settings`.
 Verify FI/SV/EN banner, contact and pickup wording on closed staging and confirm
 regular hours stay hidden across New Year until a public opening date is set.
-Smoke-test mobile and desktop click-to-call, directions to Voivalantie 30,
+Smoke-test mobile and desktop click-to-call, directions to Voivalantie 30 D,
 and the normal online purchase flow without creating a real order or payment.

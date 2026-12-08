@@ -3,6 +3,7 @@ from datetime import date, datetime
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 from django.template import Context, Engine
@@ -33,7 +34,7 @@ class ShowroomTests(SimpleTestCase):
         self.assertTrue(after["appointment_only"])
         self.assertIn("vain sopimuksesta", after["title"])
         self.assertIn("etukäteen", after["pickup_notice"])
-        self.assertEqual(after["new_street"], "Voivalantie 30")
+        self.assertEqual(after["new_street"], "Voivalantie 30 D")
         later = showroom_information("fi", date(2027, 1, 1))
         self.assertTrue(later["show_banner"])
         self.assertTrue(later["moved"])
@@ -45,7 +46,7 @@ class ShowroomTests(SimpleTestCase):
             opened = showroom_information("fi", date(2027, 1, 15))
             self.assertFalse(opened["appointment_only"])
             self.assertFalse(opened["show_banner"])
-            self.assertEqual(opened["new_street"], "Voivalantie 30")
+            self.assertEqual(opened["new_street"], "Voivalantie 30 D")
 
     def test_appointment_hours_render_without_regular_hours_in_all_languages(self):
         template = Engine().from_string(showroom_hours())
@@ -57,6 +58,9 @@ class ShowroomTests(SimpleTestCase):
             self.assertIn(showroom["online"], rendered)
             self.assertNotIn("9:00", rendered)
             self.assertNotIn("17:00", showroom["pickup_notice"])
+            self.assertIn("Voivalantie 30 D, 20780 Kaarina", showroom["pickup_notice"])
+            destination = parse_qs(urlsplit(showroom["directions_url"]).query)["destination"]
+            self.assertEqual(destination, ["Voivalantie 30 D, 20780 Kaarina, Finland"])
 
     def test_appointment_release_contains_only_contact_and_copy(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -91,7 +95,7 @@ class ShowroomTests(SimpleTestCase):
         )
         with translation.override("fi"):
             rendered = engine.get_template("child").render(Context())
-        self.assertIn("Voivalantie 30", rendered)
+        self.assertIn("Voivalantie 30 D", rendered)
         self.assertIn("Verkkokauppa palvelee normaalisti.", rendered)
 
     def test_release_preserves_checkout_scripts_and_compiles_templates(self):
