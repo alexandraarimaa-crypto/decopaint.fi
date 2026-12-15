@@ -1,5 +1,7 @@
 ## Non-brand discovery candidate — 15 December 2026
 
+Build the exact-commit projection with `scripts/build_nonbrand_release.py --runtime-root AUDITED_RUNTIME --output PRIVATE_CANDIDATE`; use `install_sales_release.py` with its manifest, no database changes. New localized content stays in the same four runtime files. Owner approval is recorded; do not ask for it again.
+
 Refs #31. Runtime scope is `shop/seo.py`, `shop/views.py`, homepage and contact
 templates. The recovered repository is not a deployable snapshot of the live
 runtime. Reconcile and build a hash-guarded four-file projection, preserve PR #30,

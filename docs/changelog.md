@@ -1,5 +1,7 @@
 ## 2026-12-15 — non-brand and local shop discovery candidate
 
+Runtime projection now preserves the actual deployed metadata, translations and performance work; new discovery copy is localized in FI/SV/EN. Owner approved publication; hosting verification pending.
+
 Refs #31. Lead homepage/catalog metadata with materials, add one visible homepage
 H1 and six canonical category links, and give the existing contact page useful
 local-store metadata/copy for Kaarina and the Turku area. Keep OIKOS relevance.

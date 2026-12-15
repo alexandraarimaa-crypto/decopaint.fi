@@ -44,6 +44,7 @@ from .seo import (
     TAG_CATEGORY_REDIRECTS,
     VIRTUAL_CATEGORY_TAGS,
     build_canonical,
+    discovery_content,
     category_seo,
     product_seo,
 )
@@ -269,7 +270,8 @@ def contact_view(request):
     # Render the contact page
     return render(request, 'shop/else/contact.html', {
         'open_time': store_settings.open_time,
-        'seo': CONTACT_SEO,
+        'seo': discovery_content()['contact_seo'],
+        'discovery': discovery_content(),
         'canonical_url': build_canonical(request),
     })
 
@@ -281,7 +283,8 @@ def main(request):
     slider = Slider.objects.all().order_by('order')
     context = {
         'slider': slider,
-        'seo': HOME_SEO,
+        'seo': discovery_content()['home_seo'],
+        'discovery': discovery_content(),
         'canonical_url': build_canonical(request),
     }
     return render(request, 'shop/else/main.html', context)

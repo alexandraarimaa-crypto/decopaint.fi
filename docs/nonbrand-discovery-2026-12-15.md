@@ -1,6 +1,6 @@
 # Discovery without the OIKOS brand — 15 December 2026
 
-Refs #31. Status: code candidate; not deployed. No ranking improvement is claimed.
+Refs #31. Status: owner-approved publication candidate; runtime reconciled, hosting staging pending. Not deployed. No ranking improvement is claimed.
 
 ## Search intent and page mapping
 
@@ -97,3 +97,24 @@ Google references:
 [Search Essentials](https://developers.google.com/search/docs/essentials),
 [title links](https://developers.google.com/search/docs/appearance/title-link),
 [local ranking](https://support.google.com/business/answer/7091).
+
+## Runtime reconciliation and approval — 15 December 2026
+
+The owner approved publication in the follow-up chat. Chrome extension input
+failed after update/restart; authenticated cPanel access and actual terminal
+commands work through the built-in browser. The four runtime files were exported
+privately with mode 0600 outside the webroot. No credentials or database export
+is included. `scripts/build_nonbrand_release.py` verifies all four audited
+SHA-256 inputs before producing an isolated candidate and the existing guarded
+installer manifest. Do not copy the repository versions over the live runtime.
+
+The projection retains deployed emalimaali/homeenestoaine metadata, current
+hero image preloads and active-slide selection, existing translations, all
+unrelated view functions, the POST handler, scripts and the showroom/contact-form
+block byte for byte. New home and contact copy/metadata are explicitly localized
+for FI/SV/EN. The unrelated showroom approval/release in PR #30 is not implicitly
+merged by this SEO release.
+
+Local projection, AST/POST/hero/script preservation checks, 30 SEO/showroom tests,
+SEO and mobile static validators passed. Hosting verification and production
+publication evidence will be recorded after the exact GitHub candidate runs.

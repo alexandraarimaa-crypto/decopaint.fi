@@ -1,5 +1,7 @@
 ## 2026-12-15 — non-brand and local discovery
 
+Additional coverage checks localized home/contact content in FI/SV/EN, preserves extra deployed SEO categories, and refuses runtime hash drift before creating a candidate. The private projection also passed AST and script preservation comparisons against the actual deployed source.
+
 Run `python manage.py test shop.tests_seo shop.tests_showroom --settings=config.test_settings`
 and the SEO/mobile static validators. Render a homepage with two active slides:
 there must be exactly one visible H1 and six canonical category links. Contact GET

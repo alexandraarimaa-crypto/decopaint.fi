@@ -1,5 +1,7 @@
 ## Non-brand discovery candidate — 15 December 2026
 
+The nonbrand builder emits the existing guarded installer manifest. Reuse its candidate, private backup and `--restore`; hashes reject later edits.
+
 Restore only the four changed runtime files from the verified private pre-release
 backup, after refusing any post-release drift; restart the existing app and smoke
 homepage, catalog, contact, product and empty checkout. No DB step. Do not revert
