@@ -1,3 +1,11 @@
+## 2026-12-15 — non-brand and local shop discovery candidate
+
+Refs #31. Lead homepage/catalog metadata with materials, add one visible homepage
+H1 and six canonical category links, and give the existing contact page useful
+local-store metadata/copy for Kaarina and the Turku area. Keep OIKOS relevance.
+Candidate only; runtime reconciliation, closed staging and owner-approved release
+remain pending. See `nonbrand-discovery-2026-12-15.md`.
+
 ## 2026-11-17 — showroom relocation
 
 Add owner-confirmed FI/SV/EN moving/opening notice, dated new contact/footer address, directions and pickup description. Switch on the Helsinki opening date; preserve all commerce data and checkout logic.

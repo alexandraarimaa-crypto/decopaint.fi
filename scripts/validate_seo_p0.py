@@ -25,12 +25,13 @@ def main():
             if isinstance(target, ast.Name) and target.id in {
                 "HOME_SEO",
                 "CATALOG_SEO",
+                "CONTACT_SEO",
                 "CATEGORY_SEO",
                 "PRODUCT_SEO",
             }:
                 constants[target.id] = ast.literal_eval(node.value)
 
-    records = [constants["HOME_SEO"], constants["CATALOG_SEO"]]
+    records = [constants["HOME_SEO"], constants["CATALOG_SEO"], constants["CONTACT_SEO"]]
     records.extend(constants["CATEGORY_SEO"].values())
     records.extend(constants["PRODUCT_SEO"].values())
     titles = []

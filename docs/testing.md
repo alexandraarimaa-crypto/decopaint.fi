@@ -1,3 +1,13 @@
+## 2026-12-15 — non-brand and local discovery
+
+Run `python manage.py test shop.tests_seo shop.tests_showroom --settings=config.test_settings`
+and the SEO/mobile static validators. Render a homepage with two active slides:
+there must be exactly one visible H1 and six canonical category links. Contact GET
+must have its own title, description, clean canonical, local-store H1 and unchanged
+CSRF form without sending email. Check 320/390 px and desktop on closed staging,
+FI/SV/EN continuity, the contact anchor and pending showroom appointment changes.
+See `nonbrand-discovery-2026-12-15.md` for release and measurement gates.
+
 ## Showroom relocation — 17 November 2026
 
 Run python manage.py test shop.tests_showroom --settings=config.test_settings. Check Helsinki 30 Nov/1 Dec switch, January banner expiry with permanent new address, FI/SV/EN continuity, all projected template syntax and byte-equivalent checkout JavaScript. Public smoke must verify the future-address label before opening and contact/footer/pickup at desktop/390 px.

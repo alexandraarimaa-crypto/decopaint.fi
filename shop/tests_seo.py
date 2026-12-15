@@ -12,6 +12,7 @@ from shop.models import Category, Product, Tag
 from shop.seo import (
     CATALOG_SEO,
     CATEGORY_SEO,
+    CONTACT_SEO,
     HOME_SEO,
     PRODUCT_SEO,
     TAG_CATEGORY_REDIRECTS,
@@ -59,7 +60,7 @@ class SeoMetadataTests(SimpleTestCase):
         )
 
     def test_metadata_is_bounded_unique_and_not_keyword_stuffed(self):
-        records = [HOME_SEO, CATALOG_SEO]
+        records = [HOME_SEO, CATALOG_SEO, CONTACT_SEO]
         records.extend(CATEGORY_SEO.values())
         records.extend(PRODUCT_SEO.values())
 
@@ -214,6 +215,39 @@ class SeoViewSmokeTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<html lang=", html=False)
         self.assertContains(response, 'rel="canonical"', html=False)
+
+    def test_homepage_has_visible_nonbrand_heading_and_material_links(self):
+        from shop.models import Slider
+
+        Slider.objects.create(title="OIKOS slide", active=True, order=1)
+        Slider.objects.create(title="Second slide", active=True, order=2)
+        response = self.client.get("/?utm_source=qa", secure=True)
+        self.assert_seo_page(response)
+        self.assertContains(response, HOME_SEO["h1"])
+        self.assertContains(response, "<h1 ", count=1)
+        self.assertContains(response, "<title>" + HOME_SEO["title"] + "</title>")
+        self.assertContains(response, 'href="https://testserver/"')
+        for slug in ("sisustusmaali", "sisustuslaasti", "kalkkimaali",
+                     "koristemaali", "efektimaali", "kalkkipinnoite"):
+            self.assertContains(response, f'href="/catalog/{slug}/"')
+        self.assertContains(response, 'href="/contact/"')
+
+    @patch("shop.views.StoreSettings.objects.first")
+    @patch("shop.views.send_email_to_admin")
+    def test_contact_get_renders_local_store_metadata_without_sending_mail(self, send, first):
+        first.return_value = SimpleNamespace(open_time="")
+        response = self.client.get("/contact/?utm_source=qa", secure=True)
+        self.assert_seo_page(response)
+        self.assertContains(response, CONTACT_SEO["h1"])
+        self.assertContains(response, "<h1 ", count=1)
+        self.assertContains(response, "<title>" + CONTACT_SEO["title"] + "</title>")
+        self.assertContains(response, 'name="description" content="' + CONTACT_SEO["description"])
+        self.assertContains(response, 'href="https://testserver/contact/"')
+        self.assertContains(response, "Turun seudulla")
+        self.assertContains(response, 'id="showroom"', count=1)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertNotContains(response, "täyttää 40 vuotta")
+        send.assert_not_called()
 
     def test_catalog_and_p0_category_pages_render(self):
         self.assert_seo_page(self.client.get("/catalog/", secure=True))

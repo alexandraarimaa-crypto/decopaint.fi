@@ -39,6 +39,7 @@ from .analytics import build_product_event, build_search_event
 from .search_engine import load_search_index, rank_products
 from .seo import (
     CATALOG_SEO,
+    CONTACT_SEO,
     HOME_SEO,
     TAG_CATEGORY_REDIRECTS,
     VIRTUAL_CATEGORY_TAGS,
@@ -266,7 +267,11 @@ def contact_view(request):
         send_email_to_admin(subject, template, context)
 
     # Render the contact page
-    return render(request, 'shop/else/contact.html', {'open_time': store_settings.open_time})
+    return render(request, 'shop/else/contact.html', {
+        'open_time': store_settings.open_time,
+        'seo': CONTACT_SEO,
+        'canonical_url': build_canonical(request),
+    })
 
 def get_cart_data(request):
     return render(request, 'cart/cart_modal.html', {})

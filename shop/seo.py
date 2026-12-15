@@ -18,22 +18,31 @@ DEFAULT_DESCRIPTION = (
 )
 
 HOME_SEO = {
-    "title": "OIKOS-maalit ja sisustuspinnoitteet | Deco Paint",
+    "title": "Sisustusmaalit ja sisustuslaastit | Deco Paint",
     "description": (
-        "Osta OIKOS-sisustusmaalit, kalkkimaalit, sisustuslaastit ja "
-        "julkisivupinnoitteet. Tuotekohtaiset ohjeet, tekniset PDF:t ja "
-        "asiantuntija-apu."
+        "Sisustusmaalit, kalkkimaalit, koristelaastit ja efektimaalit "
+        "Deco Paintilta. OIKOS-tuotteet verkosta ja showroom Kaarinassa. "
+        "Apua materiaalin ja sävyn valintaan."
     ),
-    "h1": "OIKOS-maalit ja sisustuspinnoitteet kotiin ja ammattilaisille",
+    "h1": "Sisustusmaalit ja sisustuslaastit kotiin ja ammattilaisille",
+}
+
+CONTACT_SEO = {
+    "title": "Maalikauppa Kaarina, Turun seutu | Deco Paint",
+    "description": (
+        "Deco Paint on maalikauppa ja showroom Kaarinassa, Turun seudulla. "
+        "Sisustusmaalit, kalkkimaalit ja koristelaastit. Katso yhteystiedot ja sovi käynnistä."
+    ),
+    "h1": "Maalikauppa ja showroom Kaarinassa",
 }
 
 CATALOG_SEO = {
-    "title": "OIKOS-maalit, pinnoitteet ja työkalut | Deco Paint",
+    "title": "Maalit, sisustuspinnoitteet ja työkalut | Deco Paint",
     "description": (
         "Selaa Deco Paintin OIKOS-tuotteita. Rajaa tuotteet käyttökohteen, "
         "alustan ja tuotetyypin mukaan ja tarkista tekniset tiedot ennen valintaa."
     ),
-    "h1": "OIKOS-maalit, pinnoitteet ja tarvikkeet",
+    "h1": "Maalit, sisustuspinnoitteet ja tarvikkeet",
 }
 
 CATEGORY_SEO = {
@@ -65,12 +74,12 @@ CATEGORY_SEO = {
         ),
     },
     "sisustuslaasti": {
-        "title": "Sisustuslaastit ja koristepinnoitteet | OIKOS",
+        "title": "Sisustuslaastit ja koristelaastit | Deco Paint",
         "description": (
             "Tutustu OIKOS-sisustuslaasteihin ja -pinnoitteisiin. Vertaa "
             "materiaalia, alustaa, työvälineitä, pohjustusta ja teknisiä käyttöohjeita."
         ),
-        "h1": "Sisustuslaastit ja pinnoitteet seinille",
+        "h1": "Sisustuslaastit ja koristelaastit seinille",
         "intro": (
             "Sisustuslaastin valintaan vaikuttavat alusta, haluttu rakenne ja "
             "levitystapa. Tuotekortit ja tekniset PDF:t kertovat järjestelmään "

@@ -1,3 +1,12 @@
+## Non-brand discovery candidate — 15 December 2026
+
+Refs #31. Runtime scope is `shop/seo.py`, `shop/views.py`, homepage and contact
+templates. The recovered repository is not a deployable snapshot of the live
+runtime. Reconcile and build a hash-guarded four-file projection, preserve PR #30,
+pass closed staging and request separate owner approval before any production
+write. No database or paid-channel changes. Full gates:
+`nonbrand-discovery-2026-12-15.md`.
+
 ## Showroom relocation — 17 November 2026
 
 Follow docs/showroom-relocation-20261117.md. Deploy the exact reviewed commit using build_relocation_release.py and the existing guarded installer. Seven display-only files; audited runtime hashes and private backup are required. No database or static publication step. Verify desktop/mobile and calendar transitions.
