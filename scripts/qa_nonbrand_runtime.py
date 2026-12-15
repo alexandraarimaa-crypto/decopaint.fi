@@ -16,6 +16,19 @@ from build_nonbrand_release import build, EXPECTED
 
 ROOT = Path(__file__).resolve().parent.parent
 APPS = ("shop", "cart", "order", "users", "pk_paytrail", "pk_postnord", "google_shopping", "blog", "mail", "b2b", "services", "courses", "locale")
+RUNTIME_TESTS = [
+    "shop.tests_seo.SeoMetadataTests",
+    "shop.tests_seo.SeoTemplateContractTests",
+    "shop.tests_seo.NonbrandRuntimeProjectionTests",
+] + ["shop.tests_seo.SeoViewSmokeTests." + name for name in (
+    "test_homepage_has_visible_nonbrand_heading_and_material_links",
+    "test_homepage_new_copy_is_translated_on_swedish_and_english_pages",
+    "test_contact_get_renders_local_store_metadata_without_sending_mail",
+    "test_contact_new_copy_is_translated",
+    "test_catalog_and_p0_category_pages_render",
+    "test_virtual_exterior_category_renders_from_verified_tag",
+    "test_duplicate_tag_urls_redirect_to_canonical_categories",
+)]
 
 
 def copy_code(source, target):
@@ -119,7 +132,7 @@ def main():
     log = output / "qa.log"
     with log.open("x") as stream:
         for command in (
-            [sys.executable, "manage.py", "test", "shop.tests_seo", "--settings=config.test_settings"],
+            [sys.executable, "manage.py", "test", *RUNTIME_TESTS, "--settings=config.test_settings"],
             [sys.executable, "-c", RENDER],
         ):
             result = subprocess.run(command, cwd=project, env=env, stdout=stream, stderr=subprocess.STDOUT)
