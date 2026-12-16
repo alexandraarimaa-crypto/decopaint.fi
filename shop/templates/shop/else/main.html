@@ -15,7 +15,7 @@
                     <div class="hero-content text-start">
                         <div data-animate="fadeInDown">
                                 <span class="dp-hero-kicker d-lg-none">LUONNOLLINEN PINTA · AJATON TUNNELMA</span>
-                                <h1 class="mb-11 hero-title-5 text-light text-with-shadow">{{ slide.title|safe }}</h1>
+                                <h2 class="mb-11 hero-title-5 text-light text-with-shadow">{{ slide.title|safe }}</h2>
                             {% if slide.info %}<p class="text-light mb-8 fw-semibold fs-4 text-with-shadow">{{ slide.info|safe }}</p>{% endif %}
                             {% if slide.link %}
                                 <a href="{{ slide.link }}" data-animate="fadeInUp" class="btn btn-lg btn-dark btn-hover-bg-primary btn-hover-border-primary dp-primary-cta">
@@ -43,6 +43,17 @@
     </div>
 </section>
 {% endif %}
+
+<section class="container container-xxl py-9" aria-labelledby="materials-heading">
+    <h1 id="materials-heading" class="fs-3 mb-5">{{ seo.h1 }}</h1>
+    <p>{{ discovery.home_intro }}</p>
+    <nav class="d-flex flex-wrap gap-4 mb-5" aria-label="{{ discovery.category_label }}">
+        {% for item in discovery.categories %}
+        <a href="{% url 'shop:product_list_by_category' category_slug=item.slug %}">{{ item.label }}</a>
+        {% endfor %}
+    </nav>
+    <p class="mb-0"><a href="{% url 'shop:contact' %}">{{ discovery.home_contact }}</a></p>
+</section>
 
 <section class="dp-mobile-discovery d-lg-none" aria-label="Tuotehaku ja suositut käyttökohteet">
     <div class="container">

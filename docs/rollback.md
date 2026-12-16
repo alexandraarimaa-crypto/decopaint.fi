@@ -1,3 +1,13 @@
+## Non-brand discovery candidate — 15 December 2026
+
+The nonbrand builder emits the existing guarded installer manifest. Reuse its candidate, private backup and `--restore`; hashes reject later edits.
+
+Restore only the four changed runtime files from the verified private pre-release
+backup, after refusing any post-release drift; restart the existing app and smoke
+homepage, catalog, contact, product and empty checkout. No DB step. Do not revert
+independent showroom changes. Candidate is not deployed; follow the exact hashes
+and gates recorded in `nonbrand-discovery-2026-12-15.md` when preparing release.
+
 ## Showroom relocation — 17 November 2026
 
 Use install_sales_release.py --restore with the same relocation candidate, project, static-root and verified private backup. The installer refuses later edits and restores only this release. Restart existing Passenger and smoke-test homepage/contact/checkout. No database restoration is needed.

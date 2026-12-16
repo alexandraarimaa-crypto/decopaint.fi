@@ -1,22 +1,27 @@
 from pathlib import Path
 from decimal import Decimal
 import json
+import ast
+import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.conf import settings
 from django.test import Client, RequestFactory, SimpleTestCase, TestCase
+from django.utils import translation
 
 from shop import views
 from shop.models import Category, Product, Tag
 from shop.seo import (
     CATALOG_SEO,
     CATEGORY_SEO,
+    CONTACT_SEO,
     HOME_SEO,
     PRODUCT_SEO,
     TAG_CATEGORY_REDIRECTS,
     build_canonical,
     category_seo,
+    discovery_content,
     product_seo,
 )
 from shop.sitemaps import VirtualCategorySitemap
@@ -26,6 +31,17 @@ from shop.product_schema import build_product_data, clean_text, json_for_script
 class SeoMetadataTests(SimpleTestCase):
     def setUp(self):
         self.factory = RequestFactory()
+
+    def test_discovery_copy_and_metadata_follow_the_active_language(self):
+        for language, word in (("fi", "Maalikauppa"), ("sv", "Färgbutik"), ("en", "Paint shop")):
+            with self.subTest(language=language), translation.override(language):
+                copy = discovery_content()
+                self.assertIn(word, copy["contact_seo"]["h1"])
+                self.assertEqual(len(copy["categories"]), 6)
+                self.assertEqual(copy["categories"][0]["slug"], "sisustusmaali")
+                for key in ("home_seo", "contact_seo"):
+                    self.assertLessEqual(len(copy[key]["title"]), 65)
+                    self.assertLessEqual(len(copy[key]["description"]), 180)
 
     def test_canonical_drops_tracking_and_product_option_parameters(self):
         request = self.factory.get(
@@ -59,7 +75,7 @@ class SeoMetadataTests(SimpleTestCase):
         )
 
     def test_metadata_is_bounded_unique_and_not_keyword_stuffed(self):
-        records = [HOME_SEO, CATALOG_SEO]
+        records = [HOME_SEO, CATALOG_SEO, CONTACT_SEO]
         records.extend(CATEGORY_SEO.values())
         records.extend(PRODUCT_SEO.values())
 
@@ -206,6 +222,38 @@ class SeoTemplateContractTests(SimpleTestCase):
         self.assertIn("'category': None", all_products_source)
 
 
+class NonbrandRuntimeProjectionTests(SimpleTestCase):
+    def test_hash_drift_is_rejected_before_candidate_directory_exists(self):
+        from scripts.build_nonbrand_release import build
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "shop").mkdir()
+            (root / "shop/seo.py").write_text("# changed runtime\n")
+            output = root / "candidate"
+            with self.assertRaisesRegex(ValueError, "Runtime drift"):
+                build(root, output)
+            self.assertFalse(output.exists())
+
+    def test_projection_preserves_extra_deployed_seo_categories(self):
+        from scripts.build_nonbrand_release import transform_seo
+
+        source = '''from django.utils.text import Truncator
+HOME_SEO = {"title": "old home"}
+CATALOG_SEO = {"title": "old catalog"}
+CATEGORY_SEO = {
+    "sisustuslaasti": {"title": "Sisustuslaastit ja koristepinnoitteet | OIKOS", "h1": "Sisustuslaastit ja pinnoitteet seinille"},
+    "emalimaali": {"title": "Existing deployed category", "intro": "Keep this"},
+}
+'''
+        projected = transform_seo(source)
+        values = {n.targets[0].id: ast.literal_eval(n.value) for n in ast.parse(projected).body if isinstance(n, ast.Assign)}
+        self.assertEqual(values["CATEGORY_SEO"]["emalimaali"], {"title": "Existing deployed category", "intro": "Keep this"})
+        self.assertEqual(values["CATEGORY_SEO"]["sisustuslaasti"]["title"], CATEGORY_SEO["sisustuslaasti"]["title"])
+        self.assertEqual(values["HOME_SEO"], HOME_SEO)
+        self.assertEqual(values["CONTACT_SEO"], CONTACT_SEO)
+
+
 class SeoViewSmokeTests(TestCase):
     def setUp(self):
         self.client = Client()
@@ -214,6 +262,58 @@ class SeoViewSmokeTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "<html lang=", html=False)
         self.assertContains(response, 'rel="canonical"', html=False)
+
+    def test_homepage_has_visible_nonbrand_heading_and_material_links(self):
+        from shop.models import Slider
+
+        Slider.objects.create(title="OIKOS slide", active=True, order=1)
+        Slider.objects.create(title="Second slide", active=True, order=2)
+        response = self.client.get("/?utm_source=qa", secure=True)
+        self.assert_seo_page(response)
+        self.assertContains(response, HOME_SEO["h1"])
+        self.assertContains(response, "<h1 ", count=1)
+        self.assertContains(response, "<title>" + HOME_SEO["title"] + "</title>")
+        self.assertContains(response, 'href="https://testserver/"')
+        for slug in ("sisustusmaali", "sisustuslaasti", "kalkkimaali",
+                     "koristemaali", "efektimaali", "kalkkipinnoite"):
+            self.assertContains(response, f'href="/catalog/{slug}/"')
+        self.assertContains(response, 'href="/contact/"')
+
+    def test_homepage_new_copy_is_translated_on_swedish_and_english_pages(self):
+        for language in ("sv", "en"):
+            with self.subTest(language=language), translation.override(language):
+                copy = discovery_content()
+                response = self.client.get("/", secure=True)
+                self.assertContains(response, copy["home_intro"])
+                self.assertContains(response, copy["home_seo"]["h1"])
+                self.assertContains(response, copy["categories"][1]["label"])
+
+    @patch("shop.views.StoreSettings.objects.first")
+    @patch("shop.views.send_email_to_admin")
+    def test_contact_get_renders_local_store_metadata_without_sending_mail(self, send, first):
+        first.return_value = SimpleNamespace(open_time="")
+        response = self.client.get("/contact/?utm_source=qa", secure=True)
+        self.assert_seo_page(response)
+        self.assertContains(response, CONTACT_SEO["h1"])
+        self.assertContains(response, "<h1 ", count=1)
+        self.assertContains(response, "<title>" + CONTACT_SEO["title"] + "</title>")
+        self.assertContains(response, 'name="description" content="' + CONTACT_SEO["description"])
+        self.assertContains(response, 'href="https://testserver/contact/"')
+        self.assertContains(response, "Turun seudulla")
+        self.assertContains(response, 'id="showroom"', count=1)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+        self.assertNotContains(response, "täyttää 40 vuotta")
+        send.assert_not_called()
+
+    @patch("shop.views.StoreSettings.objects.first")
+    def test_contact_new_copy_is_translated(self, first):
+        first.return_value = SimpleNamespace(open_time="")
+        for language in ("sv", "en"):
+            with self.subTest(language=language), translation.override(language):
+                copy = discovery_content()
+                response = self.client.get("/contact/", secure=True)
+                self.assertContains(response, copy["contact_intro"])
+                self.assertContains(response, copy["contact_seo"]["h1"])
 
     def test_catalog_and_p0_category_pages_render(self):
         self.assert_seo_page(self.client.get("/catalog/", secure=True))
